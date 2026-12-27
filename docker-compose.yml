@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: boxjavan_app
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      - NODE_ENV=production
+      - PORT=8080
+      - MYSQL_HOST=mysql
+      - MYSQL_PORT=3306
+      - MYSQL_USER=${MYSQL_USER:-boxjavan_user}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:-StrongDbPassword123}
+      - MYSQL_DATABASE=${MYSQL_DATABASE:-fitness_readiness}
+      - JWT_SECRET=${JWT_SECRET:-ReplaceWith32CharactersLongRandomSecretKey}
+      - APP_ORIGIN=${APP_ORIGIN:-http://localhost:8080}
+      - COOKIE_SECURE=${COOKIE_SECURE:-false}
+      - TRUST_PROXY=${TRUST_PROXY:-true}
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:8.0
+    container_name: boxjavan_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-RootSecurePass123}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-fitness_readiness}
+      MYSQL_USER: ${MYSQL_USER:-boxjavan_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-StrongDbPassword123}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "127.0.0.1:3306:3306"
+
+volumes:
+  mysql_data:

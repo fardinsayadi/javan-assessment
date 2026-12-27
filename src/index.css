@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #FF6B00;
+  --color-brand-hover: #E05E00;
+  --color-brand-light: #FFF5EE;
+  --color-brand-border: #FFD6BA;
+  --color-club-ink: #101828;
+  --color-club-navy: #172033;
+  --color-club-paper: #F7F5F2;
+  --color-ds-primary: #1E40AF;
+  --color-ds-secondary: #3B82F6;
+  --color-ds-cta: #F59E0B;
+  --color-ds-bg: #F8FAFC;
+  --color-ds-surface: #FFFFFF;
+  --color-ds-border: #E2E8F0;
+  --color-ds-text-primary: #0F172A;
+  --color-ds-text-secondary: #475569;
+  --color-ds-text-muted: #94A3B8;
+  --color-ds-success: #10B981;
+  --color-ds-warning: #F59E0B;
+  --color-ds-danger: #EF4444;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior-y: none;
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  body {
+    font-family: 'Vazirmatn', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    min-width: 320px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    background: #F8FAFC;
+    color: #0F172A;
+    font-feature-settings: "ss01", "ss02";
+  }
+
+  button, a, input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Monospace fonts for numbers and formulas */
+  .font-mono {
+    font-family: 'Fira Code', 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  table td,
+  table th {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .club-surface {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 18px 45px -32px rgba(15, 23, 42, 0.42);
+  }
+
+  .club-grid-pattern {
+    background-image:
+      linear-gradient(45deg, rgba(255, 107, 0, 0.055) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(255, 107, 0, 0.055) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(255, 107, 0, 0.055) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(255, 107, 0, 0.055) 75%);
+    background-size: 28px 28px;
+    background-position: 0 0, 0 14px, 14px -14px, -14px 0;
+  }
+
+  .persian-numerals {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ltr-metric {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-family: 'Fira Code', monospace;
+    font-variant-numeric: tabular-nums;
+    display: inline-block;
+  }
+}
+
+@media (max-width: 640px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Print styles for official A4 reports */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  header, footer, nav, button {
+    display: none !important;
+  }
+
+  #printable-student-report {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}

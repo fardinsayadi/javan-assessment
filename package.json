@@ -1,0 +1,58 @@
+{
+  "name": "boxjavan-fitness-assessment",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "vite --configLoader runner --port=3000 --host=0.0.0.0",
+    "dev:server": "node --require ./server/nodeCompat.cjs --import tsx server/index.ts",
+    "build:client": "vite build --configLoader runner",
+    "build:server": "esbuild server/index.ts --bundle --platform=node --target=node18 --format=cjs --outfile=dist/server.cjs --external:mysql2",
+    "build:tools": "esbuild server/createCoach.ts --bundle --platform=node --target=node18 --format=cjs --outfile=dist/createCoach.cjs --external:mysql2 && esbuild server/renameCoach.ts --bundle --platform=node --target=node18 --format=cjs --outfile=dist/renameCoach.cjs --external:mysql2",
+    "build": "npm run build:client && npm run build:server && npm run build:tools",
+    "start": "node dist/server.cjs",
+    "server": "node dist/server.cjs",
+    "server:prod": "node dist/server.cjs",
+    "preview": "vite preview --configLoader runner",
+    "db:create-coach": "node dist/createCoach.cjs",
+    "db:rename-coach": "node dist/renameCoach.cjs",
+    "clean": "node -e \"const fs=require('node:fs'); for(const path of ['dist']) fs.rmSync(path,{recursive:true,force:true})\"",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "@tailwindcss/vite": "^4.1.14",
+    "@types/canvas-confetti": "^1.9.0",
+    "@vitejs/plugin-react": "^5.0.4",
+    "canvas-confetti": "^1.9.4",
+    "dotenv": "^17.2.3",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "html2canvas-pro": "^2.4.0",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "mysql2": "^3.24.3",
+    "react": "^19.0.1",
+    "react-date-object": "^2.1.9",
+    "react-dom": "^19.0.1",
+    "react-multi-date-picker": "^4.5.2",
+    "vite": "^6.2.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.25.0",
+    "sharp": "^0.35.4",
+    "tailwindcss": "^4.1.14",
+    "tsx": "^4.21.0",
+    "typescript": "~5.8.2"
+  },
+  "overrides": {
+    "qs": "6.16.0",
+    "uuid": "11.1.1"
+  }
+}

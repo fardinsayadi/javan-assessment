@@ -1,0 +1,41 @@
+# ==============================================================================
+# پیکربندی سرور آپاچی / لایت‌اسپید (cPanel, DirectAdmin, LiteSpeed)
+# سامانه تخصصی ارزیابی آمادگی جسمانی باکس جوان
+# ==============================================================================
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # هدایت خودکار تمام ترافیک به پروتکل امن HTTPS (در صورت فعال بودن SSL)
+  # RewriteCond %{HTTPS} off
+  # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # در صورت استفاده از Reverse Proxy به پورت محلی Node.js (مثلاً 8080):
+  # RewriteRule ^(.*)$ http://127.0.0.1:8080/$1 [P,L]
+</IfModule>
+
+# فشرده‌سازی خودکار Gzip برای افزایش چشمگیر سرعت لود
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml
+</IfModule>
+
+# تنظیم کش برای فایل‌های استاتیک انگشت‌نگاری‌شده (Vite Assets)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/json "access plus 0 seconds"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+</IfModule>
+
+# امنیت و مسدودسازی دسترسی به فایل‌های حساس
+<FilesMatch "(^\.env|\.git|\.log$|schema\.sql)">
+  Order allow,deny
+  Deny from all
+</FilesMatch>
